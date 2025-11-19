@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vlad — Pink Universe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* GENERAL */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #17001d;
+    color: #ffd6f6;
+    overflow-x: hidden;
+}
+
+/* COLORS */
+:root {
+    --pink: #ff4ecb;
+    --pink-light: #ff99ed;
+}
+
+/* ===================================
+   1️⃣ FULL-SCREEN INTRO VIDEO
+=================================== */
+#introVideoContainer {
+    position: fixed;
+    inset: 0;
+    z-index: 999999999;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#introVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#skipIntro {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    padding: 10px 20px;
+    background: var(--pink);
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #1a001f;
+    box-shadow: 0 0 10px var(--pink);
+    transition: .3s;
+}
+#skipIntro:hover {
+    background: var(--pink-light);
+}
+
+/* Fade animation */
+.fadeOut {
+    animation: fadeOutAnim 1.2s ease forwards;
+}
+@keyframes fadeOutAnim {
+    to { opacity: 0; pointer-events: none; }
+}
+
+/* ===================================
+   2️⃣ DISCORD-STYLE POPUP MENU
+=================================== */
+#discordMenuBtn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    padding: 12px 18px;
+    background: #2f3136;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--pink-light);
+    box-shadow: 0 0 12px var(--pink);
+    z-index: 99999;
+    transition: .2s;
+}
+#discordMenuBtn:hover {
+    transform: scale(1.1);
+}
+
+/* BACKDROP BLUR */
+#discordBackdrop {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(0px);
+    background: rgba(0,0,0,0);
+    z-index: 99998;
+    display: none;
+    transition: .4s;
+}
+
+/* MENU PANEL */
+#discordMenu {
+    position: fixed;
+    bottom: 80px;
+    left: 25px;
+    width: 260px;
+    background: #2f3136;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px #000000aa;
+    color: #fff;
+    transform: translateY(40px);
+    opacity: 0;
+    pointer-events: none;
+    transition: .35s;
+    z-index: 999999;
+}
+
+#discordMenu.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#discordMenu h3 {
+    margin-top: 0;
+    color: var(--pink-light);
+}
+.discord-item {
+    padding: 12px;
+    border-radius: 8px;
+    transition: .2s;
+    cursor: pointer;
+}
+.discord-item:hover {
+    background: #40444b;
+}
+
+/* ===================================
+   NAVBAR + MUSIC + PARTICLES + WEBSITE
+   (unchanged, keeping your custom design)
+=================================== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(25, 0, 30, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px #ff4ecb66;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+nav .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--pink-light);
+    text-shadow: 0 0 8px var(--pink);
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+nav ul li a {
+    color: #ffd6f6;
+    text-decoration: none;
+    transition: 0.3s;
+}
+nav ul li a:hover {
+    color: var(--pink-light);
+    text-shadow: 0 0 8px var(--pink);
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--pink);
+    color: #1a001f;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 0 15px var(--pink);
+    cursor: pointer;
+    transition: .3s;
+    z-index: 9999;
+}
+.music-control:hover {
+    background: var(--pink-light);
+    transform: scale(1.1);
+}
+
+/* PARTICLES CANVAS */
+canvas#particles {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+}
+
+/* HEADER */
+header {
+    padding: 70px 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 0 0 30px var(--pink), 0 0 50px var(--pink);
+}
+
+/* HERO PICTURE */
+.hero {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.photo-frame {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), #6d005a);
+    padding: 5px;
+    box-shadow: 0 0 30px var(--pink);
+}
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+/* SECTIONS, SKILLS, PROJECTS ETC */
+.section {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px 40px;
+    background: #2b0033;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff4ecb44;
+}
+h2 {
+    color: var(--pink-light);
+    text-shadow: 0 0 10px var(--pink);
+}
+
+.skills span {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 6px;
+    border: 1px solid var(--pink);
+    border-radius: 20px;
+}
+.project:hover { background: #3c0047; }
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: var(--pink);
+    color: #1a001f;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* END CSS */
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     FULL SCREEN INTRO VIDEO
+=========================================== -->
+<div id="introVideoContainer">
+    <video id="introVideo" autoplay>
+        <source src="https://files.catbox.moe/9d3qg6.mp4" type="video/mp4">
+    </video>
+    <div id="skipIntro">Skip</div>
+</div>
+
+<!-- ==========================================
+     DISCORD POPUP MENU
+=========================================== -->
+
+<div id="discordBackdrop"></div>
+
+<div id="discordMenuBtn">☰</div>
+
+<div id="discordMenu">
+    <h3>Menu</h3>
+    <div class="discord-item">Profile</div>
+    <div class="discord-item">Projects</div>
+    <div class="discord-item">Secret Pink Lab</div>
+    <div class="discord-item">Settings</div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/2u9yr6.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-control" onclick="toggleMusic()">▶ Play Music</div>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">VLAD</div>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#facts">Fun Facts</a></li>
+    </ul>
+</nav>
+
+<!-- WEBSITE CONTENT -->
+<header>
+    <h1>Welcome to Vlad's Pink Universe 🌸</h1>
+</header>
+
+<section class="hero">
+    <div class="photo-frame">
+        <img src="https://i.imgur.com/03J5Z3K.jpeg">
+    </div>
+</section>
+
+<section class="section" id="about"><h2>💖 About Me</h2></section>
+<section class="section" id="skills"><h2>✨ Skills</h2></section>
+<section class="section" id="projects"><h2>🌙 Projects</h2></section>
+
+<section class="section" id="facts">
+<h2>💫 Random Fun Fact</h2>
+<button onclick="generateFact()">Generate Fun Fact</button>
+<div id="factOutput"></div>
+</section>
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+<script>
+/* FUN FACTS */
+const facts = [
+    "Vlad once redesigned a toaster to look futuristic and pink.",
+    "Vlad speaks pastel gradient fluently.",
+    "His digital plants respawn when watered.",
+    "He coded a UI so shiny it needed sunglasses."
+];
+function generateFact() {
+    document.getElementById("factOutput").innerText =
+        facts[Math.floor(Math.random() * facts.length)];
+}
+
+/* MUSIC */
+let playing = false;
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    const btn = document.querySelector(".music-control");
+    if (!playing) { music.play(); btn.innerText = "⏸ Pause Music"; }
+    else { music.pause(); btn.innerText = "▶ Play Music"; }
+    playing = !playing;
+}
+
+/* DISCORD MENU */
+const menuBtn = document.getElementById("discordMenuBtn");
+const menu = document.getElementById("discordMenu");
+const backdrop = document.getElementById("discordBackdrop");
+
+menuBtn.onclick = () => {
+    const active = menu.classList.toggle("active");
+    backdrop.style.display = active ? "block" : "none";
+    backdrop.style.backdropFilter = active ? "blur(8px)" : "blur(0)";
+    backdrop.style.background = active ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0)";
+};
+
+backdrop.onclick = () => {
+    menu.classList.remove("active");
+    backdrop.style.display = "none";
+};
+
+/* INTRO VIDEO */
+const intro = document.getElementById("introVideoContainer");
+const skip = document.getElementById("skipIntro");
+document.getElementById("introVideo").onended = endIntro;
+skip.onclick = endIntro;
+
+function endIntro() {
+    intro.classList.add("fadeOut");
+}
+
+/* PARTICLES */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+addEventListener("resize", resize);
+resize();
+
+class Particle {
+    constructor() {
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.size = Math.random()*3+1;
+        this.speedX = (Math.random()-0.5)*0.7;
+        this.speedY = (Math.random()-0.5)*0.7;
+    }
+    update() {
+        this.x+=this.speedX;
+        this.y+=this.speedY;
+    }
+    draw() {
+        ctx.fillStyle="rgba(255,78,203,0.8)";
+        ctx.shadowColor="rgba(255,78,203,1)";
+        ctx.shadowBlur=15;
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function initParticles(){
+    for(let i=0; i<120; i++) particles.push(new Particle());
+}
+function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{p.update(); p.draw();});
+    requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+</script>
+
+</body>
+</html>
